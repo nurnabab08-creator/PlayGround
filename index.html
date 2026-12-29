@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#071018" />
+  <title>VOID SHIFT — Emergency Protocol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Void Shift home"><span class="brand-mark">V</span><span>VOID<span class="brand-light">SHIFT</span></span></a>
+      <div class="top-meta"><span class="live-dot"></span> ORBITAL STATION 09 <span class="meta-divider">/</span> NIGHT CYCLE</div>
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">♪ <span>SOUND ON</span></button>
+    </header>
+    <section class="game-frame" aria-label="Void Shift game">
+      <div class="game-topline"><span><i class="tiny-square"></i> <b>THE KEPLER</b> <span class="muted">// LOWER DECK</span></span><span class="cycle-tag">SHIFT 08 <b>·</b> 03:17 AM</span></div>
+      <div class="canvas-wrap">
+        <canvas id="game" width="960" height="600" aria-label="Top down spaceship game area"></canvas>
+        <div class="scanline"></div>
+        <div class="screen-vignette"></div>
+        <div class="hud">
+          <div class="objective-card"><div class="eyebrow"><span class="status-pip"></span> CURRENT OBJECTIVE</div><div class="objective-title" id="objective">Eliminate the crew</div><div class="objective-sub" id="objectiveSub">Crew remaining <b id="crewCount">5</b> <span class="obj-sep">/</span> <span id="objectiveHint">Stay out of sight.</span></div></div>
+          <div class="timer-card"><span class="eyebrow">OXYGEN CYCLE</span><strong id="timer">02:00</strong><span class="timer-track"><i id="timerFill"></i></span></div>
+          <div class="room-label" id="roomLabel">CENTRAL HUB <span>●</span></div>
+          <div class="toast" id="toast" aria-live="polite"></div>
+          <div class="action-hint" id="actionHint"></div>
+          <div class="controls-hint"><span>WASD</span> MOVE <span class="hint-divider">·</span><span>Q</span> ELIMINATE <span class="hint-divider">·</span><span>V</span> VENT <span class="hint-divider">·</span><span>F</span> SABOTAGE</div>
+          <div class="mobile-controls" id="mobileControls" aria-label="Touch controls">
+            <div class="dpad"><button data-key="w" aria-label="Move up">▲</button><div><button data-key="a" aria-label="Move left">◀</button><button data-key="s" aria-label="Move down">▼</button><button data-key="d" aria-label="Move right">▶</button></div></div>
+            <div class="touch-actions"><button id="touchVent">VENT</button><button id="touchSabotage">SABOTAGE</button><button id="touchKill">ACT</button></div>
+          </div>
+          <div class="map-card"><div class="map-title">DECK MAP <span>09</span></div><div class="minimap" id="minimap"></div><div class="map-legend"><i></i> YOU <i class="crew-legend"></i> CREW</div></div>
+        </div>
+        <div class="modal-layer" id="modalLayer">
+          <div class="intro-card" id="introCard">
+            <div class="intro-kicker"><span class="live-dot"></span> CLASSIFIED // SECURITY FEED 09A</div>
+            <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-astronaut"><i></i><b></b></div><span class="hero-cross">✳</span><span class="hero-coordinate">44° 09' N<br>SECTOR 03</span></div>
+            <p class="eyebrow intro-label">SOMEONE ON BOARD ISN'T WHO THEY SAY.</p>
+            <h1>Trust is a<br><em>fatal error.</em></h1>
+            <p class="intro-copy">You're the infiltrator. Blend into the crew, move through the ship, and take them out before they figure it out.</p>
+            <div class="briefing-stats"><div><span>MISSION</span><b>LAST ONE STANDING</b></div><div><span>THREAT LEVEL</span><b class="threat">● ● ● <i>○ ○</i></b></div><div><span>OPERATIVE</span><b><i class="mini-suit"></i> REDACTED</b></div></div>
+            <button class="primary-button" id="startButton">BEGIN SHIFT <span>→</span></button>
+            <div class="card-footer"><span>WASD MOVE</span><span>Q ELIMINATE</span><span>V VENT</span><span>F SABOTAGE</span></div>
+          </div>
+          <div class="end-card hidden" id="endCard"><div class="end-symbol" id="endSymbol">✳</div><p class="eyebrow" id="endKicker">MISSION REPORT // 09A</p><h2 id="endTitle">Shift complete.</h2><p id="endCopy">The station goes quiet.</p><div class="end-stat"><span>CREW ELIMINATED</span><b id="finalCount">0 / 5</b></div><button class="primary-button" id="restartButton">RUN IT BACK <span>↻</span></button></div>
+        </div>
+      </div>
+      <footer class="game-footer"><span>SYS.STATUS <b class="footer-ok">● NOMINAL</b></span><span>SECURE CHANNEL <b>ENCRYPTED</b></span><span class="footer-right">NO ONE IS COMING TO HELP.</span></footer>
+    </section>
+    <footer class="page-foot"><span>INTERNAL USE ONLY <span>·</span> KEPLER STATION</span><span>v.09.4.1 <span>·</span> 2187</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
